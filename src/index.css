@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
+
+@theme {
+  --color-paper: #f4f6f3;
+  --color-surface: #ffffff;
+  --color-ink: #16201c;
+  --color-muted: #5b6762;
+  --color-line: #d9dfda;
+  --color-design: #ff5c8a;
+  --color-design-soft: #ffe3eb;
+  --color-research: #2f5bff;
+  --color-research-soft: #e1e8ff;
+
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+
+  --text-name: 13.5vw;
+  --text-section: clamp(2.25rem, 5vw, 4.5rem);
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  @media (width >= 64rem) {
+    :root {
+      --text-name: min(7.3vw, 6.75rem);
+    }
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-paper text-ink font-sans text-[1.0625rem] leading-relaxed antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display text-balance;
+  }
+  p {
+    @apply text-pretty;
+  }
+  button, summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-research);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-design);
+    color: var(--color-ink);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @variant md {
+    padding-inline: 2rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 5rem;
+  @variant md {
+    padding-block: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
