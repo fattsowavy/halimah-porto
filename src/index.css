@@ -82,3 +82,102 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Signal text: every letter carries its own slice of the marker band. */
+.signal {
+  --dwell: 280ms;
+  --slant: 0.18em;
+  --gap: 0.24em;
+  --full: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  position: relative;
+  isolation: isolate;
+}
+.signal-word {
+  --band: var(--color-design);
+  --on-band: var(--color-ink);
+  display: inline-block;
+  margin-right: var(--gap);
+}
+.signal-word[data-tone="research"] {
+  --band: var(--color-research);
+  --on-band: white;
+}
+.signal-letter {
+  position: relative;
+  display: inline-block;
+}
+.signal-letter > span {
+  display: inline-block;
+}
+.signal-letter::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.08em -0.02em 0.02em;
+  background: var(--band);
+  clip-path: inset(0 100% 0 0);
+}
+/* The band runs on across the space between words. */
+.signal-word:not([data-keep]) .signal-letter:last-child::after {
+  right: calc(var(--gap) * -1 - 0.02em);
+}
+.signal-word[data-keep] .signal-letter {
+  color: var(--on-band);
+}
+.signal-word[data-keep] .signal-letter::after {
+  --rest: var(--full);
+  clip-path: var(--rest);
+}
+.signal-word[data-keep] .signal-letter:last-child::after {
+  --rest: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  right: -0.1em;
+}
+.signal[data-phase="hidden"] .signal-letter {
+  color: transparent;
+}
+.signal[data-phase="hidden"] .signal-letter::after {
+  clip-path: inset(0 100% 0 0);
+}
+.signal[data-phase="play"] .signal-letter,
+.signal-word[data-replay] .signal-letter {
+  animation: signal-ink var(--dwell) steps(1, end) var(--delay) both;
+}
+.signal[data-phase="play"] .signal-letter > span,
+.signal-word[data-replay] .signal-letter > span {
+  animation: signal-lift var(--dwell) linear var(--delay) both;
+}
+.signal[data-phase="play"] .signal-letter::after,
+.signal-word[data-replay] .signal-letter::after {
+  animation: signal-band var(--dwell) linear var(--delay) both;
+}
+.signal[data-phase="play"] [data-keep] .signal-letter {
+  animation-name: signal-ink-keep;
+}
+.signal[data-phase="play"] [data-keep] .signal-letter::after {
+  animation-name: signal-band-keep;
+}
+@keyframes signal-ink {
+  0% { color: transparent; }
+  9% { color: var(--on-band); }
+  91%, 100% { color: currentColor; }
+}
+@keyframes signal-ink-keep {
+  0% { color: transparent; }
+  9%, 100% { color: var(--on-band); }
+}
+@keyframes signal-lift {
+  0% { transform: translateY(0.1em); }
+  9% { transform: translateY(0.1em); animation-timing-function: cubic-bezier(0.3, 1.7, 0.55, 1); }
+  100% { transform: none; }
+}
+@keyframes signal-band {
+  0% { clip-path: polygon(-1em 0, -0.1em 0, calc(-0.1em - var(--slant)) 100%, -1em 100%); }
+  9% { clip-path: polygon(0 0, calc(100% + var(--slant)) 0, 100% 100%, 0 100%); }
+  91% { clip-path: polygon(0 0, calc(100% + var(--slant)) 0, 100% 100%, calc(var(--slant) * -1) 100%); }
+  100% { clip-path: polygon(calc(100% + var(--slant)) 0, calc(100% + var(--slant)) 0, 100% 100%, 100% 100%); }
+}
+@keyframes signal-band-keep {
+  0% { clip-path: polygon(-1em 0, -0.1em 0, calc(-0.1em - var(--slant)) 100%, -1em 100%); }
+  9% { clip-path: var(--full); }
+  100% { clip-path: var(--rest); }
+}

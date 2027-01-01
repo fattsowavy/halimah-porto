@@ -38,7 +38,7 @@ Angka di bawah diukur dari halaman live pada lebar desktop.
 |---|---|---|
 | [Navbar 1](https://21st.dev/@preetsuthar17/components/navbar-1) | Pil radius penuh, padding 12px 24px, transisi 150ms | `Navbar` |
 | [Text Reveal Mask](https://21st.dev/@soralabs/components/text-reveal-mask) | Geser dari 110%, jeda 0.1 detik per baris | `HeroName`, judul section |
-| [Text Scroll Reveal](https://21st.dev/@abushaidislam7/components/text-scroll-reveal) | Opacity awal 0.16, menyala per kata mengikuti scroll | `Statement` |
+| [Signal Text](https://builtbykern-signal-text.framer.website/) | Pita stabilo menyapu per huruf (16 ms), kata kunci tetap ditandai, hover mengulang per kata | `Statement` |
 | [Project Card](https://21st.dev/@ravikatiyar162/components/project-card) | Radius 16px, zoom gambar 700ms `cubic-bezier(.4,0,.2,1)` | `ProjectCard` |
 | [Animated Project Cards](https://21st.dev/@isaiahbjork/components/animated-project-cards) | Kartu yang bisa dibuka, isi muncul bertahap | `PublicationRow` |
 | [Animated Bento](https://21st.dev/@emiralbayrak038/components/animated-bento-features) | Susunan 3 + 2, radius 28px, masuk 0.7-0.8 detik `cubic-bezier(.2,.7,.2,1)`; ada diagram aliran data | `SkillsBento` |
@@ -81,7 +81,7 @@ Pink tidak dipakai untuk teks kecil di latar terang karena kontrasnya kurang. Se
 │   Bio singkat.                     ════╪════════╪════    │
 │   [All|Design|Research]                └────────┘        │
 ├──────────────────────────────────────────────────────────┤
-│  Pernyataan besar yang menyala per kata saat scroll      │ 3 Statement
+│  Pernyataan besar yang disapu pita stabilo per huruf     │ 3 Statement
 ├──────────────────────────────────────────────────────────┤
 │ Karya pilihan                     Semua  Design  Research│
 │ ┌───────────────────────────┐ ┌────────────────────────┐ │ 4 Karya
