@@ -30,4 +30,5 @@ export interface Milestone {
   text: string;
   tone: Discipline | "neutral";
   art: MilestoneArt;
+  photo?: { src: string; alt: string; position: string }; // replaces the drawing; position keeps faces in the crop
 }

@@ -137,9 +137,18 @@ export function Experience() {
               style={{ "--show": i ? 0 : 1, "--dim": i ? 0.5 : 0 } as CSSProperties}
             >
               <div className="absolute inset-y-0 left-1/2 flex w-(--open) -translate-x-1/2 flex-col">
-                <div className="min-h-0 flex-1 pt-5">
-                  <MilestoneArt name={m.art} />
-                </div>
+                {m.photo ? (
+                  <img
+                    src={m.photo.src}
+                    alt={m.photo.alt}
+                    className="min-h-0 w-full flex-1 object-cover"
+                    style={{ objectPosition: m.photo.position }}
+                  />
+                ) : (
+                  <div className="min-h-0 flex-1 pt-5">
+                    <MilestoneArt name={m.art} />
+                  </div>
+                )}
                 <div
                   className="p-5 md:p-7"
                   style={{ opacity: "var(--show)", transform: "translateY(calc((1 - var(--show)) * 1.5rem))" }}

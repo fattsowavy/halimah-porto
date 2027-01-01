@@ -1,4 +1,3 @@
-import infographic from "../assets/infographic.webp";
 import type { ReactNode } from "react";
 import { SectionTitle } from "./ui";
 
@@ -40,12 +39,11 @@ export function Skills() {
           </svg>
         </Cell>
         <Cell title="Graphic and social content" text="Designs in Canva, video editing in CapCut." className="border border-line bg-surface md:col-span-2">
-          <img
-            src={infographic}
-            alt="Infographic about heat-reducing paint made from eggshells"
-            loading="lazy"
-            className="h-42 w-full rounded-xl object-cover object-[50%_11%]"
-          />
+          <svg aria-hidden viewBox="0 0 220 130" className="h-full max-w-full">
+            {["#FFE3EB", "#16201C", "#FF5C8A", "#FF5C8A", "#FFE3EB", "#16201C"].map((fill, i) => (
+              <rect key={i} x={22 + (i % 3) * 61} y={6 + Math.floor(i / 3) * 61} width="54" height="54" rx="10" fill={fill} />
+            ))}
+          </svg>
         </Cell>
         <Cell title="Web and mobile" text="Projects with Laravel, React, React Native and Firebase, plus basic C++." className="border border-line bg-surface md:col-span-2">
           <svg aria-hidden viewBox="0 0 220 130" className="h-full max-w-full" fill="none">

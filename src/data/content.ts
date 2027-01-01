@@ -1,4 +1,7 @@
 // All site content lives here, taken from the CV.
+import goldMedal from "../assets/gold-medal.webp";
+import mobility from "../assets/mobility.webp";
+import studentCouncil from "../assets/student-council.webp";
 import type { Milestone, Project, Publication } from "./types";
 
 export const profile = {
@@ -105,6 +108,11 @@ export const milestones: Milestone[] = [
     text: "Deputy head of a student council section, and chair of the committee for a school-wide quiz competition.",
     tone: "neutral",
     art: "school",
+    photo: {
+      src: studentCouncil,
+      alt: "Student council members in red blazers, group portrait for the 2021 to 2022 term",
+      position: "50% 0%",
+    },
   },
   {
     mark: "2023",
@@ -141,6 +149,11 @@ export const milestones: Milestone[] = [
     text: "Awarded at the competition held by the Faculty of Agriculture.",
     tone: "neutral",
     art: "medal",
+    photo: {
+      src: goldMedal,
+      alt: "Sitti Nurhalimah holding a gold medal and the Ignite Future Fest 2025 award certificate",
+      position: "30% 25%",
+    },
   },
   {
     mark: "May 2026",
@@ -150,6 +163,11 @@ export const milestones: Milestone[] = [
     text: "Researched steel defect detection at the Faculty of Artificial Intelligence and Cyber Security, supervised by Prof. Dr. Azah Kamilah Muda.",
     tone: "research",
     art: "mobility",
+    photo: {
+      src: mobility,
+      alt: "Sitti Nurhalimah, right, with two fellow students and a lecturer, holding mobility program certificates at UTeM",
+      position: "100% 30%",
+    },
   },
   {
     mark: "Sep 2026",
