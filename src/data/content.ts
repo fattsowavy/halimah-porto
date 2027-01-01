@@ -70,6 +70,7 @@ export const projects: Project[] = [
     discipline: "design",
     detail: "React, team project for a software engineering course",
     cover: "ppsbr",
+    link: { label: "Visit site", href: "https://ppsbr-makareso.vercel.app/" },
   },
   {
     slug: "utem-model-comparison",
